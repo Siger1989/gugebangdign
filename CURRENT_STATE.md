@@ -1,5 +1,586 @@
 # CURRENT_STATE
 
+## Cascadeur Help Local Guide Links - 2026-05-18 15:35 +08:00
+
+Current objective:
+- User pointed out that body guide links inside pages, such as `装备元素`, `原型对象`, `行为`, and `参见`, still needed to jump to local offline pages instead of `cascadeur.com/help`.
+
+Current progress:
+- Added alias resolution for old Cascadeur help URLs, old `/help/category/<id>` links, short legacy paths, title-based paths, and historical paths no longer present in the current public TOC.
+- Regenerated all 286 local pages.
+- Regenerated the single-file HTML and zip so body guide links become single-file hashes such as `#rig-rig-structure-rig-elements`.
+- Updated validation scripts to fail when body content still contains external `https://cascadeur.com/help...` guide links.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`
+- `cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`
+- `cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.html`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.zip`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN.html`
+- `cascadeur_chinese_pack/offline_docs/pages/*.html`
+- `artifacts/logs/cascadeur_full_official_sync_local_guides_20260518_c.log`
+- `artifacts/logs/cascadeur_bundle_single_html_local_guides_20260518.log`
+- `artifacts/screenshots/cascadeur_single_rig_structure_local_guides_20260518.png`
+- `artifacts/screenshots/cascadeur_single_rig_structure_local_guides_scrolled_20260518.png`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`: PASS.
+  - 286 generated pages, 0 fallback, 0 missing images, 0 external images, 0 body external help guide links, 0 bad term hits.
+- `node cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`: PASS.
+  - 286 pages embedded, 341.2 MB, 1759 data images, 0 local image refs, 0 external images, 0 local HTML links, 0 body external help guide links.
+- Spot check in single file:
+  - `装备元素` -> `#rig-rig-structure-rig-elements`
+  - `原型对象` -> `#rig-rig-structure-rig-elements-prototype-objects`
+  - `行为` -> `#rig-rig-structure-behaviors`
+  - `标准质量` -> `#rig-rig-structure-standard-masses`
+  - `操作器` -> `#tools-animation-tools-manipulators`
+  - `编辑模式` -> `#getting-started-edit-modes`
+
+Current limitation:
+- The optional top/header link and per-page `官方来源` source links still point to the official website by design; body reading/navigation links are now local-only.
+
+Next step:
+- Reload `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\cascadeur_help_zh_CN_single.html` in the browser to pick up the regenerated file.
+
+## Cascadeur Help Topics Tree And Term Polish - 2026-05-18 15:15 +08:00
+
+Current objective:
+- Fix the user-reported mismatch where the offline Cascadeur docs sidebar did not follow the official `Topics` tree.
+- Polish obvious machine-translation title/term errors such as `Au到物理`, `Ballistic Trajec到ry 工具`, `Correc到r`, `工具bar Visible`, `物理 Engine`, and unprofessional terms such as `视窗`.
+
+Current progress:
+- Updated the multi-page generator to parse the official cached help sidebar and render the same parent/child `Topics` tree.
+- Updated the single-file generator to use the same parsed tree and dynamically expand the active branch.
+- Added professional title/section maps and glossary corrections for Cascadeur animation, rigging, physics, interface, and settings terminology.
+- Regenerated all 286 local pages, the index page, the single-file HTML, and the compressed single-file zip.
+- Verified the single-file page visually with Edge headless screenshot.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`
+- `cascadeur_chinese_pack/offline_docs/bundle_single_html.mjs`
+- `cascadeur_chinese_pack/offline_docs/assets/offline_help.css`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN.html`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.html`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.zip`
+- `cascadeur_chinese_pack/offline_docs/data/help_toc.json`
+- `cascadeur_chinese_pack/offline_docs/pages/*.html`
+- `artifacts/logs/cascadeur_full_official_sync_topic_terms_20260518_e.log`
+- `artifacts/logs/cascadeur_bundle_single_html_topic_terms_20260518.log`
+- `artifacts/screenshots/cascadeur_single_topics_tree_20260518.png`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/bundle_single_html.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`: PASS.
+- Multi-page validation: 286 generated pages, 286 official-like pages, 0 fallback, 1759 image references, 0 missing images, 0 external images, badTermHits 0.
+- Single-file validation: 286 pages embedded, 341.3 MB, 1759 embedded data images, 0 local image refs, 0 external image refs, 0 local HTML links.
+- Extra bad-term scan for `Au到`, `Trajec到`, `Correc到`, `Cus到m`, `Manipula到`, `Edi到r`, `工具bar`, `物理 Engine`, `Copier 工具`, `Scene (设置)`, `关键框架`, `动画解烤`, and `视窗`: no hits in generated docs/single file/toc.
+- Visual screenshot: `artifacts/screenshots/cascadeur_single_topics_tree_20260518.png` shows the single-file `Point Controllers` page with official-style nested Topics tree: `绑定 -> 绑定结构 -> 绑定元素 -> 点控制器`.
+
+Current limitation:
+- Browser plugin Playwright was unavailable in the MCP environment (`Module not found: playwright`), so visual verification used installed Microsoft Edge headless.
+
+Next step:
+- Open `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\cascadeur_help_zh_CN_single.html` directly for the all-in-one offline file.
+- Use `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\cascadeur_help_zh_CN_single.zip` when a compressed copy is needed.
+
+## Cascadeur Help Single-File Offline Bundle - 2026-05-18 14:30 +08:00
+
+Current objective:
+- User requested one file that can be opened directly and contains all Cascadeur offline Chinese help content.
+
+Current progress:
+- Added `cascadeur_chinese_pack/offline_docs/bundle_single_html.mjs`.
+- Generated `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.html`.
+- The single HTML contains all 286 generated Chinese help pages.
+- All local page images are embedded as `data:` URLs, so the single HTML no longer depends on `pages/` or `assets/` at reading time.
+- Internal links between local pages were rewritten from `*.html` links to in-page hash navigation.
+- Added search and left-side navigation inside the single HTML.
+- Added `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.zip` for transfer/compressed storage.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/bundle_single_html.mjs`
+- `cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.html`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN_single.zip`
+- `cascadeur_chinese_pack/offline_docs/README.md`
+- `CURRENT_STATE.md`
+- `artifacts/logs/cascadeur_bundle_single_html_20260518.log`
+- `artifacts/screenshots/cascadeur_single_html_point_controllers_20260518.png`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/bundle_single_html.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/validate_single_html.mjs`: PASS.
+- Single-file validation numbers:
+  - expected pages: 286
+  - single pages embedded: 286
+  - HTML size: 341.2 MB
+  - zip size: 266,867,779 bytes
+  - embedded data images: 1759
+  - local image refs: 0
+  - external image refs: 0
+  - local HTML links: 0
+- Edge headless opened the single HTML at `#rig-rig-structure-rig-elements-point-controllers` and screenshot verified the page renders correctly.
+
+Current limitation:
+- The single HTML is large because every image/GIF is embedded into the file. Opening it may take several seconds.
+
+Next step:
+- Open `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\cascadeur_help_zh_CN_single.html` directly.
+- Use `cascadeur_help_zh_CN_single.zip` only when a compressed copy is needed.
+
+## Cascadeur Help Full Offline Chinese Final - 2026-05-18 12:45 +08:00
+
+Current objective:
+- 将 `https://cascadeur.com/help` 的 286 个帮助页生成成本地离线中文 HTML，不再只是目录页，也不再只做 `Point Controllers` 单页。
+- 保留官方帮助页的文档结构、面包屑、左侧 Topics、正文、提示块、图片/GIF 和站内跳转。
+
+Current progress:
+- 已完成整站离线同步和生成。
+- 286 个页面全部从官方页面缓存提取正文结构，0 个兜底页。
+- 页面正文、标题、面包屑、左侧主题栏、章节导航已中文化；英文原始标题保留在小标题或 tooltip 中，方便核对术语。
+- 页面图片已下载到本地 `assets/official/`，官方页面里内嵌的 data 图片保持内嵌，离线可读。
+- 新增固定术语修正，避免 `Point Controllers` 被翻成“点控员”、`R key` 被翻成“R 钥匙”等问题。
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`
+- `cascadeur_chinese_pack/offline_docs/retranslate_cache_with_edge.mjs`
+- `cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN.html`
+- `cascadeur_chinese_pack/offline_docs/index.html`
+- `cascadeur_chinese_pack/offline_docs/README.md`
+- `cascadeur_chinese_pack/offline_docs/pages/*.html`
+- `cascadeur_chinese_pack/offline_docs/assets/offline_help.css`
+- `cascadeur_chinese_pack/offline_docs/assets/official/**`
+- `cascadeur_chinese_pack/offline_docs/cache/official_pages/**`
+- `cascadeur_chinese_pack/offline_docs/data/translation_cache_zh_CN.json`
+- `artifacts/logs/cascadeur_full_official_sync_final_polish_20260518.log`
+- `artifacts/screenshots/cascadeur_home_offline_final_zh_20260518.png`
+- `artifacts/screenshots/cascadeur_point_controllers_offline_final_zh_20260518.png`
+- `artifacts/screenshots/cascadeur_ballistic_offline_final_zh_20260518.png`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/retranslate_cache_with_edge.mjs`: PASS.
+- `node --check cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`: PASS.
+- Validation numbers:
+  - summary entries: 286
+  - generated pages: 286
+  - official-like pages: 286
+  - fallback pages: 0
+  - translated text nodes: 25784
+  - generated page image count: 1685
+  - HTML image references: 1759
+  - inline data images: 21
+  - missing local images: 0
+  - external image references: 0
+  - checked bad terms: 0
+- Edge headless screenshots verified:
+  - homepage is not blank and shows 286-page offline Chinese index.
+  - `Point Controllers` page shows official-style layout, Chinese sidebar, Chinese breadcrumb, local image/body.
+  - `Ballistic Trajectory` page shows official-style layout, Chinese sidebar, and local image/body.
+
+Current limitation:
+- 这是机器翻译加术语修正的本地离线版，不是人工逐句校对版。结构、图片和可离线阅读已经完成，个别长句仍可能需要后续人工润色。
+- Codex in-app browser automation previously timed out, so final visual verification used local Edge headless screenshots.
+
+Next step:
+- Open `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\cascadeur_help_zh_CN.html`.
+- Rebuild command if official docs need重新同步:
+  `node cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`
+- Validate command:
+  `node cascadeur_chinese_pack/offline_docs/validate_offline_docs.mjs`
+
+## Cascadeur Help Offline Official-Style Fix - 2026-05-18 10:10 +08:00
+
+Current objective:
+- Fix the user-reported mismatch where local offline pages were generic notes instead of matching the official Cascadeur help page structure.
+- Start with the reported page: `Point Controllers`.
+
+Current progress:
+- Rebuilt `cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`.
+- The generator now uses a documentation-style layout with:
+  - dark Cascadeur-like top header,
+  - breadcrumb bar,
+  - left Topics column,
+  - page article column,
+  - warning/info note blocks,
+  - official-style figures and captions.
+- `Point Controllers` is now a dedicated structured page instead of a generic template:
+  - same main title and section order as the official page,
+  - "On this page" block,
+  - warning block,
+  - sections for Point Controller Types, Fixing Point Controllers, Forward and Inverse Kinematics, Stretching and Squeezing, Point Controller Settings,
+  - local related links where available.
+- Cached all 9 PNG/GIF assets used by that page under `cascadeur_chinese_pack/offline_docs/assets/official/point_controllers/`.
+- Regenerated 286 local pages and the homepage links.
+- Cleaned `cascadeur_chinese_pack/offline_docs/README.md`.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`
+- `cascadeur_chinese_pack/offline_docs/assets/offline_help.css`
+- `cascadeur_chinese_pack/offline_docs/pages/rig-rig-structure-rig-elements-point-controllers.html`
+- `cascadeur_chinese_pack/offline_docs/assets/official/point_controllers/*`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN.html`
+- `cascadeur_chinese_pack/offline_docs/index.html`
+- `cascadeur_chinese_pack/offline_docs/data/help_toc.json`
+- `cascadeur_chinese_pack/offline_docs/README.md`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/build_cascadeur_help_zh.mjs`: PASS, log saved to `artifacts/logs/cascadeur_rebuild_home_20260518.log`.
+- `node cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`: PASS, generated 286 local pages.
+- Local page count check: `pages/*.html` = 286.
+- Point Controllers page contains the expected official-structure anchors and headings.
+- Point Controllers page uses local cached assets for all 9 referenced images/GIFs.
+- Local image reference check for Point Controllers: 9 images, 0 missing.
+- Homepage links to `pages/rig-rig-structure-rig-elements-point-controllers.html`.
+- Edge headless screenshot verification passed:
+  - `artifacts/screenshots/cascadeur_point_controllers_offline_20260518_b.png`
+  - visible header, breadcrumb, left Topics tree, "On this page", Warning block, Chinese text, and first official image.
+
+Current limitation:
+- The full 286-page set is still not a verbatim translated mirror of the official help site; only the reported `Point Controllers` page has been upgraded to detailed official-style structure in this pass.
+
+Next step:
+- Browser-verify the rebuilt local `Point Controllers` page against the user screenshot and then extend the same structure-driven treatment to more pages.
+
+## Cascadeur Help Full Official-Structure Batch - 2026-05-18
+
+Current objective:
+- User clarified that all pages, not only `Point Controllers`, must be generated in the same official-style offline format.
+
+Current progress:
+- Added `cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`.
+- Planned behavior:
+  - read all 286 official help URLs from `data/help_toc.json`,
+  - cache official HTML under `cache/official_pages/`,
+  - extract each page's `material-description`,
+  - rewrite Cascadeur help links to local pages when possible,
+  - download page images/GIFs under `assets/official/<page-slug>/`,
+  - machine-translate text nodes to Simplified Chinese with a persistent cache at `data/translation_cache_zh_CN.json`,
+  - render every page with the same header/breadcrumb/Topics/doc-content layout.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/sync_official_help_pages_zh.mjs`: PASS.
+
+Next step:
+- Run the full sync script and inspect the generated summary/fallback count.
+
+## Cascadeur Help Offline zh-CN - 2026-05-18
+
+Current objective:
+- Create a local offline Chinese HTML for `https://cascadeur.com/help`.
+- Keep a documentation-like layout and full official help table of contents, while avoiding a full verbatim translated mirror of the copyrighted official site.
+- After user feedback, upgrade the offline docs from a directory-only index to a multi-page offline Chinese reading site.
+
+Current progress:
+- Downloaded the official help home page to `artifacts/logs/cascadeur_help_home.html` for table-of-contents extraction.
+- Parsed 286 official help entries from the help sidebar/catalog.
+- Created a self-contained local Chinese learning/index page with:
+  - Sticky header and two-column documentation layout.
+  - Left-side chapter navigation.
+  - Search over Chinese and English titles.
+  - Chinese rewritten learning route, workflow summary, terminology cards, and per-entry Chinese notes.
+  - Official source links for each entry.
+  - Inline self-made SVG workflow diagram.
+- Did not copy the official full-text pages or bundle official image assets.
+- User reported the first output was only a directory and requested offline-readable content inside each directory item.
+- Added `expand_offline_pages.mjs`:
+  - Generates 286 local pages under `cascadeur_chinese_pack/offline_docs/pages/`.
+  - Each page contains Chinese rewritten purpose, when-to-read guidance, operation workflow, checklist, location hints, related local pages, and official source link.
+  - Rewrites the homepage card links so each entry has `离线阅读` pointing to a local page and `官方来源` pointing to the official site.
+  - Adds shared local CSS under `cascadeur_chinese_pack/offline_docs/assets/offline_help.css`.
+
+Files changed:
+- `cascadeur_chinese_pack/offline_docs/build_cascadeur_help_zh.mjs`
+- `cascadeur_chinese_pack/offline_docs/cascadeur_help_zh_CN.html`
+- `cascadeur_chinese_pack/offline_docs/index.html`
+- `cascadeur_chinese_pack/offline_docs/README.md`
+- `cascadeur_chinese_pack/offline_docs/data/help_toc.json`
+- `cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`
+- `cascadeur_chinese_pack/offline_docs/assets/offline_help.css`
+- `cascadeur_chinese_pack/offline_docs/pages/*.html` (286 generated local content pages)
+- `artifacts/logs/cascadeur_help_home.html`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack/offline_docs/build_cascadeur_help_zh.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/build_cascadeur_help_zh.mjs`: PASS, generated 286 entries.
+- `help_toc.json` parses successfully and contains 286 entries.
+- `cascadeur_help_zh_CN.html` contains no external CSS/script/image dependencies; only official source links use `https://cascadeur.com/...`.
+- `node --check cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`: PASS.
+- `node cascadeur_chinese_pack/offline_docs/expand_offline_pages.mjs`: PASS, generated 286 local HTML pages.
+- Page count check: `pages/*.html` = 286.
+- Homepage link check: 286 `离线阅读` links and official source links retained.
+- Sample page check: `pages/tools-physics-tools-ballistic-trajectory.html` contains Chinese title `弹道轨迹`, `操作流程`, and `离线可读`.
+
+Next step:
+- Open `E:\codex骨骼软件\cascadeur_chinese_pack\offline_docs\index.html` or `cascadeur_help_zh_CN.html` directly in a browser.
+- If deeper chapter-by-chapter Chinese rewrites are needed, expand this offline docs module one official section at a time using rewritten summaries rather than verbatim page translations.
+
+## Cascadeur Visible zh-CN Continuation - 2026-05-15
+
+Current objective:
+- Continue global Chinese localization after the user confirmed the staged prototype is still mostly English.
+- Research public translation-patch approaches online, infer the integration route, then keep patching and self-verifying locally.
+- Do not ask the user to check until the staged copy has been launched, moved to the left monitor, screenshot/UIA checked, and visible coverage is materially better.
+
+Current progress:
+- Online research found public Bilibili evidence that third-party Cascadeur Chinese builds exist:
+  - `Cascadeur 汉化版 支持简繁英三语实时切换`, published 2025-07-17 by `小宇殿下Alex`.
+  - Related page data also lists `Cascadeur 简-繁-英 实时切换 | 通用 Cascadeur Pro`, dated 2026-05-09.
+  - These public pages show the approach can do runtime language switching, but do not expose source code or a documented integration API.
+- A Bilibili/LiDi result references a Baidu `汉化辅助插件` link. Direct request to the Baidu share page failed with a TLS/send error; no file was downloaded and no unknown binary was executed.
+- Inference from online evidence:
+  - Real-time Simplified/Traditional/English switching is unlikely to be fixed-width DLL text replacement.
+  - The likely route is a runtime UI text mapping layer or hook around Qt/QML label creation and Cascadeur action-name lookup.
+- Local evidence matching that inference:
+  - `presenter_lib.dll` embeds `MainMenu` and `HomeScreen` QML resources.
+  - `CustomMenuItem.qml` sets menu item labels through `_actionManager.name(objectName)`.
+  - Main menu titles live in embedded QML resources; several are zlib-compressed Qt Resource entries.
+- Added a visible-resource stage patch, pending validation:
+  - `cascadeur_chinese_pack/global_patch/manifest.visible.zh-CN.json`
+  - `cascadeur_chinese_pack/global_patch/apply_stage_visible_patch.mjs`
+- The new script still refuses official `C:\Program Files\Cascadeur` and `D:\Program Files\Cascadeur` by default and targets only the staging copy.
+
+Files changed:
+- `cascadeur_chinese_pack/global_patch/manifest.visible.zh-CN.json`
+- `cascadeur_chinese_pack/global_patch/apply_stage_visible_patch.mjs`
+- `CURRENT_STATE.md`
+
+Validation result:
+- Online research notes saved to `artifacts/logs/web_research_cascadeur_localization_20260515.md`.
+- Bilibili page metadata saved to `artifacts/logs/bilibili_cascadeur_realtime_switch.html`.
+- Baidu helper page was not downloaded; request failed before receiving content.
+- New patch script still needs `node --check`, dry-run, application to staging, launch test, screenshot, and UIA comparison.
+
+Next step:
+- Run `node --check` and a dry-run for `apply_stage_visible_patch.mjs`.
+- Apply the visible-resource patch to `E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage` only.
+- Launch with `inspect_visible_ui.ps1`, move to the left monitor, capture screenshot/UIA names, and continue expanding strings from the residual English list.
+
+## Cascadeur Global zh-CN Research - 2026-05-15
+
+Current objective:
+- Research a practical global Chinese localization approach for Cascadeur 2026.1.2 after the safe script patch proved too limited.
+- Avoid repeating the previous direct EXE/DLL patch failure.
+
+Current progress:
+- User confirmed the script-level patch is not enough and wants global UI localization.
+- Working scope:
+  - Research official/Qt translation mechanism.
+  - Inspect local Cascadeur resources and binaries for translatable strings.
+  - Prototype only on copies or with dry-run tooling before touching installed binaries.
+- Initial finding from official Qt docs:
+  - Qt localization normally requires strings to be wrapped in `tr()` / `QCoreApplication::translate()`, collected into `.ts`, compiled to `.qm`, and loaded with `QTranslator`.
+  - If the application does not load a translator or strings are not routed through Qt translation calls, a `.qm` file alone will not global-translate the UI.
+- Added an isolated `global_patch` research module.
+- Confirmed the installed D-drive Cascadeur tree has no external `.qm`, `.ts`, `.po`, `.mo`, `.rcc`, or `.qrc` translation catalog/resource source files.
+- Confirmed the external `qml` directory is mostly Qt's own QML modules; Cascadeur application QML/resource paths such as `MainMenu/MenuFile.qml`, `MainMenu/MenuEdit.qml`, `MainMenu/MenuSettings.qml`, and `MainMenu/MenuHelp.qml` are embedded in `presenter_lib.dll`.
+- Confirmed `qrc:/` path hits in `presenter_lib.dll`, `tools.dll`, and `tool_rigging_tool_window.dll`, which points to embedded Qt resources rather than loose UI files.
+- Exact translator-term scan found `QTranslator` / `installTranslator` strings only in `Qt6Core.dll`, not in Cascadeur-owned binaries. This does not prove translator APIs are unused, but gives no usable evidence that a drop-in `zh_CN.qm` would be loaded.
+- Built and ran a read-only binary string analyzer over 38 Cascadeur-owned root binaries.
+- Top UI-like string density from the analyzer:
+  - `tool_inbetweening.dll`: 79,212 unique UI-like candidates.
+  - `tool_auto_posing.dll`: 30,022.
+  - `presenter_lib.dll`: 18,295.
+  - `cascadeur.exe`: 10,615.
+  - `data_source_lib.dll`: 8,070.
+  - `tools.dll`: 5,011.
+  - `tool_rigging_tool_window.dll`: 2,579.
+- Byte-budget analysis shows many common short labels (`File`, `Edit`, `View`, `Help`, `Open`, `Save`, `Undo`, `Redo`, `Timeline`, `Rig mode`) do not fit UTF-8 Chinese inside the original ASCII slots. UTF-16LE slots usually fit, but only strings already stored as UTF-16LE can use that route.
+- Current conclusion: true global localization is not available through a normal language-pack path. The practical low-risk route is a staged, binary-limited prototype on a copied install, limited to exact UTF-16LE display strings and byte-fitting ASCII replacements. Runtime hooks are closer to global but are much higher risk.
+- User asked to continue with the staged route.
+- Added staged patch tooling:
+  - `manifest.staged.zh-CN.json`: 50 fixed-width UTF-16LE replacements.
+  - `apply_staged_patch.mjs`: refuses official install directories by default; supports dry-run and staging backups.
+  - `restore_staged_patch.mjs`: restores latest staging backup.
+  - `test_launch.ps1`: launches a target Cascadeur copy and watches only newly written log bytes for `Launch time`.
+  - `README_staged_patch.md`: usage and scope notes.
+- Copied `D:\Program Files\Cascadeur` to the disposable staging folder `E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage`.
+- Applied the staged binary-limited patch only to the staging copy:
+  - `presenter_lib.dll`: 29 replacements, mostly main menu titles, selected menu items, and common buttons.
+  - `tool_rigging_tool_window.dll`: 21 replacements, mostly Quick Rigging/Rigging Tool labels and buttons.
+- The first launch check used a flawed line-count log monitor and was treated as inconclusive. The monitor was fixed to read from a byte offset because Cascadeur can auto-delete/rotate logs.
+- Patched staging copy launch test then passed:
+  - `Application executable path: E:/codex骨骼软件/artifacts/staging/Cascadeur_zhCN_stage/cascadeur.exe`
+  - `ScriptsDir: "E:/codex骨骼软件/artifacts/staging/Cascadeur_zhCN_stage/resources/scripts"`
+  - `Launch time 00:00:33.378`
+  - `Application finished with exit code 0`
+- Created current-user shortcuts for the staged global prototype:
+  - `C:\Users\bodean\Desktop\Cascadeur 2026.1.2 zh-CN Global Stage.lnk`
+  - `C:\Users\bodean\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Cascadeur\Cascadeur 2026.1.2 zh-CN Global Stage.lnk`
+- Official D-drive binaries remained unchanged after staged patching:
+  - `D:\Program Files\Cascadeur\presenter_lib.dll`: `6F6220E9D6F309D3E16A6E4E49C61DD3204441BA58644F175EE3EF8A3FED6668`
+  - `D:\Program Files\Cascadeur\tool_rigging_tool_window.dll`: `1A575A3722BF3406C61960AF31F428B71EAC56C4FD239B1BB8DCAC857E9A3C2D`
+
+Files changed:
+- `cascadeur_chinese_pack/global_patch/analyze_strings.mjs`
+- `cascadeur_chinese_pack/global_patch/RESEARCH.md`
+- `cascadeur_chinese_pack/global_patch/manifest.staged.zh-CN.json`
+- `cascadeur_chinese_pack/global_patch/apply_staged_patch.mjs`
+- `cascadeur_chinese_pack/global_patch/restore_staged_patch.mjs`
+- `cascadeur_chinese_pack/global_patch/test_launch.ps1`
+- `cascadeur_chinese_pack/global_patch/README_staged_patch.md`
+- `E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage\presenter_lib.dll`
+- `E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage\tool_rigging_tool_window.dll`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack\global_patch\analyze_strings.mjs`: PASS.
+- `node --check cascadeur_chinese_pack\global_patch\apply_staged_patch.mjs`: PASS.
+- `node --check cascadeur_chinese_pack\global_patch\restore_staged_patch.mjs`: PASS.
+- `manifest.staged.zh-CN.json` parses successfully: PASS.
+- `node cascadeur_chinese_pack\global_patch\analyze_strings.mjs --core-only --install-dir "D:\Program Files\Cascadeur" --out-dir "E:\codex骨骼软件\artifacts\logs\cascadeur_global_strings_core"`: PASS, analyzed 8 core binaries.
+- `node cascadeur_chinese_pack\global_patch\analyze_strings.mjs --install-dir "D:\Program Files\Cascadeur" --out-dir "E:\codex骨骼软件\artifacts\logs\cascadeur_global_strings_app"`: PASS, analyzed 38 Cascadeur-owned binaries.
+- Translation catalog candidate scan: PASS, no `.qm/.ts/.po/.mo/.rcc/.qrc` files found.
+- Translator-term scan: PASS, app-owned binaries did not directly hit `QTranslator` / `installTranslator`; only `Qt6Core.dll` did.
+- `node cascadeur_chinese_pack\global_patch\apply_staged_patch.mjs --dry-run --allow-installed-target --install-dir "D:\Program Files\Cascadeur"`: PASS, 50 pending replacements, no writes.
+- `robocopy "D:\Program Files\Cascadeur" "E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage" ...`: PASS, exit code 1 means files copied.
+- `node cascadeur_chinese_pack\global_patch\apply_staged_patch.mjs --dry-run --install-dir "E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage"` before apply: PASS, 50 pending.
+- `node cascadeur_chinese_pack\global_patch\apply_staged_patch.mjs --install-dir "E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage"`: PASS, 50 replacements applied, backup created.
+- `node cascadeur_chinese_pack\global_patch\apply_staged_patch.mjs --dry-run --install-dir "E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage"` after apply: PASS, 50 already patched.
+- `powershell -File cascadeur_chinese_pack\global_patch\test_launch.ps1 -InstallDir "E:\codex骨骼软件\artifacts\staging\Cascadeur_zhCN_stage" -TimeoutSeconds 100`: PASS, launch reached and exited with code 0.
+- Shortcut existence checks for desktop and start menu: PASS.
+
+Next step:
+- User can test the staged prototype through `Cascadeur 2026.1.2 zh-CN Global Stage.lnk`.
+- If the staged UI coverage is acceptable, the next safe iteration is expanding the manifest in small batches and launch-testing each batch on the staging copy. Do not patch official D-drive binaries until the staging copy has been user-checked.
+
+## Cascadeur Safe Script zh-CN Patch - 2026-05-15
+
+Current objective:
+- Rework the Cascadeur Chinese patch after the previous direct EXE/DLL string replacement made Cascadeur fail to start.
+- Avoid binary patching and prefer external script/resource localization.
+
+Current progress:
+- Confirmed `D:\Program Files\Cascadeur\cascadeur.exe`, `presenter_lib.dll`, and `tools.dll` currently match the official 2026.1.2 hashes from the previous manifest.
+- Confirmed no direct-replacement backup directory exists under `cascadeur_chinese_pack\direct_replace`.
+- Found user-facing rig-mode strings in external Python scripts, especially `D:\Program Files\Cascadeur\resources\scripts\python\rig_mode\on.py`.
+- Chosen scope for the next patch: only workspace patch tooling plus selected external Python script text replacements.
+- Found the latest Cascadeur user log starts `C:\Program Files\Cascadeur\cascadeur.exe`, while the previous direct replacement patch targeted `D:\Program Files\Cascadeur`; both C and D installs match the same 2026.1.2 binary hashes.
+- Created a new safe script-level patch pack with dry-run, backup, restore, and Python cache clearing support.
+- Dry-run passed for both `C:\Program Files\Cascadeur` and `D:\Program Files\Cascadeur`: 188 replacements would be written in 26 external Python files.
+- Applying to `C:\Program Files\Cascadeur` was blocked by Windows file permissions before any file was written.
+- Applied the safe script patch to `D:\Program Files\Cascadeur`: 93 final replacements in 13 external Python files after tightening the manifest.
+- Found and fixed an over-broad `hierarchy` replacement in `remove_parent.py`; the manifest now replaces only the quoted description string and no longer touches `import common.hierarchy`.
+- Added current-user shortcuts pointing to the patched D-drive copy:
+  - `C:\Users\bodean\Desktop\Cascadeur 2026.1.2 zh-CN (D Drive).lnk`
+  - `C:\Users\bodean\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Cascadeur\Cascadeur 2026.1.2 zh-CN (D Drive).lnk`
+- Disabled the old direct EXE/DLL replacement script by default; non-dry-run now fails unless an explicit binary-risk flag is provided.
+
+Files changed:
+- `cascadeur_chinese_pack/script_patch/manifest.zh-CN.json`
+- `cascadeur_chinese_pack/script_patch/apply_script_patch.mjs`
+- `cascadeur_chinese_pack/script_patch/restore_latest.mjs`
+- `cascadeur_chinese_pack/script_patch/apply_zh_CN_safe.cmd`
+- `cascadeur_chinese_pack/script_patch/restore_latest.cmd`
+- `cascadeur_chinese_pack/script_patch/README_script_patch.md`
+- `cascadeur_chinese_pack/direct_replace/apply_patch.mjs`
+- `D:\Program Files\Cascadeur\resources\scripts\python\rig_mode\on.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\rig_mode\off.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\rigging\rig.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\transform\set_parent.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\transform\remove_parent.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\transform\set_model_pose.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\transform\go_to_model_pose.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\rig_info\create.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\rig_info\add_joints.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\rig_info\remove.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\commands\animation_scripts\reverse_animation.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\common\delete_objects.py`
+- `D:\Program Files\Cascadeur\resources\scripts\python\prototypes\add_rig_elements_actions\actions.py`
+- `CURRENT_STATE.md`
+
+Validation result:
+- `node --check cascadeur_chinese_pack\script_patch\apply_script_patch.mjs`: PASS
+- `node --check cascadeur_chinese_pack\script_patch\restore_latest.mjs`: PASS
+- `node cascadeur_chinese_pack\script_patch\apply_script_patch.mjs --dry-run --all-known`: PASS
+- `node cascadeur_chinese_pack\script_patch\restore_latest.mjs`: PASS for D-drive backup.
+- `node cascadeur_chinese_pack\script_patch\apply_script_patch.mjs --install-dir "D:\Program Files\Cascadeur"`: PASS after restore, 93 replacements.
+- `python -m py_compile` on all patched D-drive Python files: PASS.
+- No Chinese text appears in patched Python `import` / `from` lines: PASS.
+- `node cascadeur_chinese_pack\script_patch\apply_script_patch.mjs --dry-run --install-dir "D:\Program Files\Cascadeur"`: PASS, 0 pending replacements.
+- `node cascadeur_chinese_pack\direct_replace\apply_patch.mjs`: expected fail, confirms unsafe binary patch is blocked by default.
+- D-drive Cascadeur launch test: PASS. Log confirms `Application executable path: D:/Program Files/Cascadeur/cascadeur.exe`, `ScriptsDir: "D:/Program Files/Cascadeur/resources/scripts"`, launch completed and exited with code 0.
+- D-drive binary hashes after patch still match official original hashes for `cascadeur.exe`, `presenter_lib.dll`, and `tools.dll`.
+
+Next step:
+- Use the new `Cascadeur 2026.1.2 zh-CN (D Drive)` shortcut to run the patched copy. The existing public desktop `Cascadeur.lnk` still points to unpatched `C:\Program Files\Cascadeur`.
+
+## Cascadeur Direct Replacement zh-CN Pack - 2026-05-12
+
+Current objective:
+- Build a direct replacement Chinese patch pack for Cascadeur 2026.1.2, with backup and restore support.
+
+Current progress:
+- Confirmed the installed Cascadeur build still matches the target hashes:
+  - `D:\Program Files\Cascadeur\cascadeur.exe`
+  - `D:\Program Files\Cascadeur\presenter_lib.dll`
+  - `D:\Program Files\Cascadeur\tools.dll`
+- Created an in-place string replacement manifest with exact offsets and UTF-8/UTF-16LE encoding per string.
+- Created apply and restore scripts.
+- Did not apply the patch to the installed binaries automatically.
+
+Files changed:
+- `cascadeur_chinese_pack/direct_replace/manifest.zh-CN.json`
+- `cascadeur_chinese_pack/direct_replace/apply_patch.mjs`
+- `cascadeur_chinese_pack/direct_replace/restore_latest.mjs`
+- `cascadeur_chinese_pack/direct_replace/apply_zh_CN.cmd`
+- `cascadeur_chinese_pack/direct_replace/restore_latest.cmd`
+- `cascadeur_chinese_pack/direct_replace/README_direct_replace.md`
+- `CURRENT_STATE.md`
+
+Validation result: PASS.
+- `node --check cascadeur_chinese_pack\direct_replace\apply_patch.mjs`
+- `node --check cascadeur_chinese_pack\direct_replace\restore_latest.mjs`
+- `node cascadeur_chinese_pack\direct_replace\apply_patch.mjs --dry-run`
+- Dry-run verified 64 replacements in 3 files.
+
+Next step:
+- If the user accepts binary modification risk, close Cascadeur and run `E:\codex骨骼软件\cascadeur_chinese_pack\direct_replace\apply_zh_CN.cmd`.
+- Restore with `E:\codex骨骼软件\cascadeur_chinese_pack\direct_replace\restore_latest.cmd`.
+
+## Cascadeur Chinese Helper Pack - 2026-05-12
+
+Current objective:
+- Create a safe Chinese helper/localization pack for Cascadeur without modifying official binaries.
+
+Current progress:
+- Confirmed earlier that the installed Cascadeur build has no external `.qm`, `.ts`, `.po`, or `.mo` language resources.
+- Confirmed many UI strings are embedded in `cascadeur.exe`, `presenter_lib.dll`, and `tools.dll`, so direct binary localization is not safe.
+- Created a non-invasive Chinese helper pack with a README, quick-start guide, structured glossary, and searchable local HTML page.
+
+Files changed:
+- `cascadeur_chinese_pack/README.md`
+- `cascadeur_chinese_pack/Cascadeur_QuickStart_zh_CN.md`
+- `cascadeur_chinese_pack/terms_zh_CN.json`
+- `cascadeur_chinese_pack/index.html`
+- `CURRENT_STATE.md`
+
+Validation result: PASS.
+- `terms_zh_CN.json` parses successfully.
+- Glossary contains 80 terms for Cascadeur 2026.1.2.
+- `index.html` exists and can be opened directly as a local helper page.
+
+Next step:
+- Use `E:\codex骨骼软件\cascadeur_chinese_pack\index.html` alongside Cascadeur while working.
+
 ## R Axis Rotate Direction - 2026-05-12
 
 Current objective:
@@ -35,6 +616,36 @@ Git publish:
 
 Next step:
 - User can refresh the app and use `R + X/Y/Z`; dragging along the chosen axis should no longer feel reversed.
+
+## Cascadeur Stylized Character Quick Rig - 2026-05-12
+
+Current objective:
+- Help bind the imported `stylized+3d+character+model.glb` in Cascadeur and explain the workflow differences from the user's previous G/S/R control logic.
+
+Current progress:
+- Read the GLB skeleton locally.
+- Confirmed the model has one skin, 39 joints, and no animations.
+- Identified the extra visible bones as twist/deformation bones, not separate required animation controls.
+- Created a Cascadeur Quick Rigging template for this exact skeleton.
+- User reported Cascadeur still blocks on missing toes.
+- Created a non-destructive fixed GLB copy with virtual `L_Toe` and `R_Toe` child joints under `L_Foot` and `R_Foot`.
+- Updated the Quick Rigging template to map `toe_l` and `toe_r`.
+- Also copied the fixed GLB and template to `C:\Users\bodean\Downloads` to avoid path/encoding issues in Cascadeur file dialogs.
+
+Files changed:
+- `cascadeur_templates/stylized_3d_character_model.qrigcasc`
+- `cascadeur_fixed_models/stylized_3d_character_model_with_toes.glb`
+- `CURRENT_STATE.md`
+
+Validation result: PASS.
+- Template JSON parses.
+- Fixed GLB has 43 nodes and 41 skin joints.
+- Fixed GLB contains `L_Toe` and `R_Toe` as skin joints.
+- Every `Joint name` in the template exists in the fixed GLB node list.
+
+Next step:
+- Re-import `C:\Users\bodean\Downloads\stylized_3d_character_model_with_toes.glb` in Cascadeur.
+- In Quick Rigging Tool, import `C:\Users\bodean\Downloads\stylized_3d_character_model_with_toes.qrigcasc`, then run `Add rig elements` and `Generate rig`.
 
 ## Cascadeur Pro Latest Install - 2026-05-12
 
